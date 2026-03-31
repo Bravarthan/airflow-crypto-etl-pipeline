@@ -1,0 +1,13 @@
+services:
+  postgres:
+    ports: !override
+      - "5434:5432"
+
+  target-db:
+    image: postgres:15
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=crypto_db
+    ports:
+      - "5433:5432"
